@@ -1,0 +1,503 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    /*background-color: #EBF4DD;*/
+    color: #3B4953;
+}
+
+html {
+    font-size: 62.5%;
+}
+/* the font-size simply means 1rem = 10px */
+
+.grid-container {
+    min-block-size: 100dvh;
+    z-index: -100;
+    background-color: #5A7863;
+    display: grid;
+    row-gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 4rem auto 5rem;
+    grid-template-areas:
+        'header header header'
+        'main main main'
+        'footer footer footer'
+    ;
+}
+
+.dash-header {
+    grid-area: header;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    background-color: #EBF4DD;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.dash-header h2 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #3B4953;
+}
+
+.dash-main {
+    grid-area: main;
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    row-gap: 3rem;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 150px repeat(7, 55rem);
+    grid-template-areas:
+        'motto motto motto'
+        'about about about'
+        'card-1 card-1 card-1'
+        'card-2 card-2 card-2'
+        'card-3 card-3 card-3'
+        'card-4 card-4 card-4'
+        'card-5 card-5 card-5'
+        'card-6 card-6 card-6'
+    ;
+}
+
+.dash-motto {
+    grid-area: motto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dash-motto h1 {
+    font-size: 4.5rem;
+    color: #EBF4DD;
+}
+
+.profile-image {
+    height: 40.8rem;
+    width: 30.6rem;
+    border-radius: 100px;
+}
+
+.dash-about {
+    grid-area: about;
+    border-radius: 10px;
+    background-image: url(Profile-background-4.jpg);
+    background-color: #EBF4DD;
+    background-size: 103%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 20% 80%;
+    grid-template-areas:
+        'komane komane'
+        'pro-img profile'
+    ;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.pro-img {
+    grid-area: pro-img;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chef-komane {
+    grid-area: komane;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #3B4953;
+    text-decoration: underline;
+    font-size: 2.5rem;
+}
+
+.dash-profile {
+    grid-area: profile;
+    padding: 2rem;
+    font-size: 1.7rem;
+    line-height: 2.5rem;
+    text-align: justify;
+    color: #EBF4DD;
+    background-color: #44444E;
+    margin: 1rem;
+    border-radius: 10px;
+    opacity: 0.9;
+}
+
+.profile-intro {
+    font-size: 2.5rem;
+    font-weight: 600;
+    text-justify: distribute;
+    color: #EBF4DD;
+}
+
+.dash-main-image {
+    grid-area: main-image;
+    height: 450px;
+    width: 650px;
+}
+
+.card-1 {
+    grid-area: card-1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(Breakfast.jpg);
+    background-size: 100%;
+    background-position: 10%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-1 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 20px;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-1 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-1 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-1 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.card-2 {
+    grid-area: card-2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(Seafood.jpg);
+    background-size: 100%;
+    background-position: 10%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-2 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp-2 {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 20px;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-2 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-2 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-2 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.card-3 {
+    grid-area: card-3;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(Poultry.jpg);
+    background-size: 100%;
+    background-position: 10%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-3 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp-3 {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 20px;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-3 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-3 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-3 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.card-4 {
+    grid-area: card-4;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(steak.jpg);
+    background-size: 100%;
+    background-position: center 70%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-4 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp-4 {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 20px;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-4 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-4 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-4 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.card-5 {
+    grid-area: card-5;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(Pastry.jpg);
+    background-size: 100%;
+    background-position: 10%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-5 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp-5 {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 20px;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-5 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-5 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-5 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.card-6 {
+    grid-area: card-6;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-image: url(Salads.jpg);
+    background-size: 100%;
+    background-position: 10%;
+    background-repeat:no-repeat;
+    overflow: hidden;
+}
+
+.meal-name-6 {
+    position: absolute;
+    top: 6.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.meal-exp-6 {
+    position: absolute;
+    bottom: 5rem;
+    background: #5A7863;
+    opacity: 0.9;
+    border-radius: 2rem;
+    padding: 1rem;
+    color: #EBF4DD;
+    font-size: 2rem;
+}
+
+.button-6 {
+    position: absolute;
+    bottom: 0.5rem;
+    font-size: 3.5rem;
+}
+
+.button-6 i {
+    color:#5A7863;
+    transition: 0.3 ease;
+}
+
+.button-6 i:hover {
+    color: #EBF4DD;
+    transition: 0.3 ease;
+}
+
+.dash-footer {
+    grid-area: footer;
+    background-color: #EBF4DD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    border-radius: 2rem;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.fa-whatsapp:hover {
+    color: #25D366;
+}
+
+.fa-facebook:hover {
+    color: #3b5998;
+}
+
+.fa-x-twitter:hover {
+    color: black;
+}
+
+.fa-tiktok:hover {
+    color: black;
+}
+
+@media (max-width: 78.75rem) {
+    /* 1260px / 16px = 78.75rem */
+    html {
+        font-size: 50%;
+        /* 8px / 16px = 50% */
+        /* Every font size will be based of 8px */
+    }
+
+    .dash-profile {
+        font-size: 1.7rem;
+    }
+}
+
+@media (max-width: 36rem) {
+    /* 576px / 16px = 36rem */
+    html {
+        font-size: 12.5%;
+        /* 2px / 16px = 12.5% */
+    }
+
+    .dash-about {
+        grid-template-columns: 1fr;
+    }  
+
+    .chef-komane {
+        font-size: 0.2rem;
+    }
+}
